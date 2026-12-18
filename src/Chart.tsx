@@ -7,7 +7,7 @@ const tick = (most: number) => { const rough = most / 4, unit = 10 ** Math.floor
 
 /** Past sales as a line, the forecast as a second line inside its 80% range. */
 export function Chart({ past, labels, next, step, t }: { past: number[]; labels: string[]; next: Range; step: Step; t: T }) {
-  const box = useRef<HTMLDivElement>(null), [width, setWidth] = useState(800), [at, setAt] = useState<number | null>(null)
+  const box = useRef<HTMLDivElement>(null), [width, setWidth] = useState(() => Math.min(800, innerWidth - 40)), [at, setAt] = useState<number | null>(null)
   useEffect(() => { const o = new ResizeObserver(([e]) => setWidth(e!.contentRect.width)); o.observe(box.current!); return () => o.disconnect() }, [])
   const shown = Math.min(past.length, width < 560 ? 24 : 60), from = past.length - shown, seen = past.slice(from), n = shown + next.mean.length
   const height = width < 560 ? 250 : 340, L = 46, B = 28, T0 = 12, most = Math.max(...seen, ...next.high, 1), gap = tick(most), top = Math.ceil(most / gap) * gap, least = Math.min(0, ...seen, ...next.low)
