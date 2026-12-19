@@ -1,0 +1,61 @@
+/* A weather bulletin for goods: the forecast is a sentence first and a chart second. */
+:root { --sea: #0b4a5e; --ink: #0c2a35; --soft: #4b6570; --sky: #dcedf4; --sun: #ffc93c; --line: #c3d6de; --warm: #a85a00; color-scheme: light; font: 400 1rem/1.55 'Plus Jakarta Sans Variable', sans-serif; color: var(--ink); background: #fff }
+* { box-sizing: border-box }
+body { margin: 0 }
+button, input, select { font: inherit; color: inherit }
+button { cursor: pointer }
+h1, h2, p, ul, table { margin: 0; padding: 0 }
+ul { list-style: none }
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px }
+.link { border: 0; background: none; padding: .3rem 0; text-decoration: underline; text-underline-offset: .2em }
+.solid { background: var(--sea); color: #fff; border: 0; border-radius: 6px; padding: .6rem 1.15rem; font-weight: 600 }
+header { background: linear-gradient(#bfdfeb, var(--sky)); padding: 1rem clamp(1rem, 5vw, 4rem) 1.7rem }
+.bar { display: flex; justify-content: space-between; align-items: center }
+h1 { font: 600 clamp(2rem, 5.2vw, 3.9rem)/1.12 'Fraunces Variable', serif; letter-spacing: -.02em; max-width: 21ch; margin: clamp(1.4rem, 4vw, 3rem) 0 .7rem; text-wrap: balance }
+.range { font: 400 clamp(1.15rem, 2.2vw, 1.5rem)/1.4 'Fraunces Variable', serif; color: var(--sea) }
+.source { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; margin-top: 1.7rem; font-size: .9rem; color: var(--soft) }
+.source .solid { color: #fff; font-size: 1rem }
+.source .link { color: var(--ink) }
+.problem { color: #a3161b; font-weight: 600; margin-top: .7rem }
+main { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding: 1.8rem clamp(1rem, 5vw, 4rem) 3rem }
+h2 { font-size: 1.1rem; font-weight: 700 }
+aside ul { margin: .6rem 0 1.4rem; max-height: 30rem; overflow: auto }
+aside li button { width: 100%; display: grid; grid-template-columns: 1fr 5.5rem; align-items: center; gap: .8rem; text-align: left; border: 0; background: none; padding: .5rem .6rem; border-radius: 6px; overflow-wrap: anywhere }
+aside li button:hover { background: #f0f6f9 }
+aside [aria-pressed=true] { background: var(--sky); font-weight: 700 }
+.spark { width: 100%; height: 1.9rem }
+path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round }
+.past { stroke: var(--sea); stroke-width: 2 }
+.future { stroke: var(--warm); stroke-width: 2.5 }
+form { display: grid; gap: .6rem; border-top: 1px solid var(--line); padding-top: 1rem }
+label { display: flex; align-items: center; justify-content: space-between; gap: .8rem; font-size: .92rem; color: var(--soft) }
+select, input { border: 1.5px solid var(--line); border-radius: 6px; padding: .32rem .5rem; background: #fff; color: var(--ink); max-width: 9.5rem }
+.quiet { color: var(--soft); font-size: .92rem; margin-top: .4rem }
+.chart { position: relative }
+.legend { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; font-size: .9rem; margin-bottom: .4rem }
+.legend span::before { content: ''; display: inline-block; width: 1.3rem; height: 3px; margin-right: .5rem; vertical-align: middle; background: var(--sea) }
+.legend .next::before { background: var(--warm) }
+.legend .band::before { height: .9rem; background: var(--sun); opacity: .55 }
+.chart svg { display: block; touch-action: pan-y }
+.chart text { font-size: .78rem; fill: var(--soft) }
+.grid { stroke: #e3ecf0 }
+.chart .range { fill: var(--sun); opacity: .5 }
+.cross { stroke: var(--soft); stroke-dasharray: 3 3 }
+.dot { fill: var(--sea); stroke: #fff; stroke-width: 2 }
+.dot.future { fill: var(--warm); stroke: #fff }
+.tip { position: absolute; top: 2.6rem; width: 10rem; pointer-events: none; background: var(--ink); color: #fff; border-radius: 6px; padding: .45rem .7rem; font-size: .86rem }
+.tip b { display: block; font-size: 1.15rem }
+details { margin-top: .8rem }
+summary { cursor: pointer; color: var(--sea); font-weight: 600 }
+table { border-collapse: collapse; margin-top: .6rem; font-variant-numeric: tabular-nums }
+th, td { text-align: right; padding: .35rem 1.2rem .35rem 0; border-bottom: 1px solid var(--line) }
+th:first-child, td:first-child { text-align: left }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); margin-top: 2rem; padding-top: 1.4rem; border-top: 2px solid var(--sea) }
+.pair section > p:first-of-type { margin-top: .5rem }
+.fields { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: .6rem }
+.fields input { width: 5.5rem }
+.buy { font: 500 1.7rem/1.3 'Fraunces Variable', serif; margin-top: .8rem }
+footer { margin-top: 2rem; color: var(--soft); font-size: .92rem; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem }
+footer p { flex-basis: 100%; max-width: 75ch }
+footer a, footer .link { color: var(--ink); padding: 0 }
+@media (max-width: 54rem) { main { grid-template-columns: minmax(0, 1fr) } article { order: -1 } .pair { grid-template-columns: minmax(0, 1fr) } }
